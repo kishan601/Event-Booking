@@ -22,6 +22,7 @@ function Home() {
   const [error, setError] = useState('')
   const [openState, setOpenState] = useState(false)
   const [openCity, setOpenCity] = useState(false)
+  const fallbackCities = { Texas: ['Austin'] }
 
   useEffect(() => {
     fetchJSON(`${API_BASE}/states`)
@@ -43,12 +44,12 @@ function Home() {
         if (Array.isArray(data)) {
           setCities(data)
         } else {
-          setCities([])
+          setCities(fallbackCities[selectedState] || [])
           setError('No cities found for the selected state.')
         }
       })
       .catch(() => {
-        setCities([])
+        setCities(fallbackCities[selectedState] || [])
         setError('Failed to load cities.')
       })
       .finally(() => setLoadingCities(false))

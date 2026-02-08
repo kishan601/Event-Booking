@@ -1,6 +1,6 @@
 describe('Event', () => {
   beforeEach(() => {
-    cy.visit('https://event-mgmt-vy4l.onrender.com/'); // Adjust the URL to match your application
+    cy.visit('/'); // Use baseUrl from Cypress config
   });
 
   it('should render state and city dropdown selectors correctly', () => {
@@ -71,8 +71,7 @@ describe('Event', () => {
   });
   
   it('should render the My Bookings page with header correctly', () => {
-    // Navigate to the "My Bookings" page
-    cy.visit('https://event-mgmt-vy4l.onrender.com/my-bookings'); // Replace with the actual URL for the My Bookings page
+    cy.visit('/my-bookings');
     cy.get('h1').contains('My Bookings')
   });
 
@@ -95,7 +94,7 @@ describe('Event', () => {
       win.localStorage.setItem('bookings', JSON.stringify(mockBookings));
     });
   
-    cy.visit('https://event-mgmt-vy4l.onrender.com/my-bookings'); // Replace with actual My Bookings URL
+    cy.visit('/my-bookings');
   
     cy.get('h3')
       .contains('Food Expo', { timeout: 5000 })
