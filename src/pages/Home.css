@@ -1,0 +1,82 @@
+.hero {
+  padding: 24px 0;
+  background: #f8fafc;
+}
+.hero-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+.hero-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+.hero-card p {
+  margin: 0;
+  color: #555;
+}
+.search {
+  padding: 24px 0 40px;
+}
+.search h2 {
+  margin-bottom: 16px;
+}
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.dropdown {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.menu {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+}
+.menu li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+.menu li:last-child {
+  border-bottom: none;
+}
+.primary {
+  padding: 10px 16px;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.error {
+  color: #d32f2f;
+  display: block;
+  margin-top: 6px;
+}
+@media (max-width: 768px) {
+  .search-row {
+    grid-template-columns: 1fr;
+  }
+}
